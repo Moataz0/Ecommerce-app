@@ -21,7 +21,7 @@ export default function Home() {
   const categories = [{ id: "all", name: "All", icon: "grid" }, ...CATEGORIES];
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const fetchProducts = async () => {
     setProducts(dummyProducts);
     setLoading(false);
@@ -50,7 +50,7 @@ export default function Home() {
               <CategoryItem
                 key={cat.id}
                 item={cat}
-                isSelected={cat.id === "all"}
+                isSelected={cat.id === selectedCategory}
                 onPress={() =>
                   router.push({
                     pathname: "/shop",

@@ -1,14 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-    Dimensions,
-    Image,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View,
+  Image,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  useWindowDimensions,
+  View,
 } from "react-native";
-
-const { width } = Dimensions.get("window");
 
 type Banner = {
   image: string;
@@ -23,6 +21,7 @@ type Props = {
 export default function BannerSlider({ banners }: Props) {
   const scrollRef = useRef<ScrollView>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const { width } = useWindowDimensions();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -85,13 +84,14 @@ export default function BannerSlider({ banners }: Props) {
       </ScrollView>
 
       {/* Dots */}
-      <View className="flex-row justify-center mt-3">
+      <View className="flex-row justify-center my-3">
         {banners.map((_, i) => (
           <View
             key={i}
             className={`h-2 w-2 rounded-full mx-1 ${
-              i === activeIndex ? "w-6 bg-primary" : "bg-gray-300"
+              i === activeIndex ? " bg-primary" : "bg-gray-300"
             }`}
+            style={{ width: i === activeIndex ? 24 : 8 }}
           />
         ))}
       </View>

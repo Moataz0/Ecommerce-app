@@ -26,7 +26,11 @@ const Header = ({
         )}
 
         {showMenu && (
-          <TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              /* TODO: open drawer/menu */
+            }}
+          >
             <Ionicons name="menu-outline" size={28} color={COLORS.primary} />
           </TouchableOpacity>
         )}
@@ -50,7 +54,7 @@ const Header = ({
       {/* Right */}
       <View className="absolute right-4 flex-row items-center gap-4">
         {showSearch && (
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push("/search")}>
             <Ionicons name="search-outline" size={24} color={COLORS.primary} />
           </TouchableOpacity>
         )}
