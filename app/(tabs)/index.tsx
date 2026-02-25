@@ -86,7 +86,7 @@ export default function Home() {
 
         <View className="bg-gray-100 p-6 rounded-2xl mb-20 items-center">
           <Text className="text-2xl font-bold text-primary mb-2 text-center">
-            Join our newsletter
+            Join our Newsletter
           </Text>
 
           <Text className="text-secondary text-center mb-4">
