@@ -1,25 +1,30 @@
 import { COLORS } from "@/constants";
 import { ProductCardProps } from "@/constants/types";
+import { useWishlist } from "@/context/WishlistContext";
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  const isLiked = false;
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  const isLiked = isInWishlist(product._id);
   return (
     <Link href={`/product/${product._id}`} asChild>
       <TouchableOpacity className="w-[48%] mb-4 bg-white rounded-lg overflow-hidden">
         <View className="relative h-56 w-full bg-gray-100">
           <Image
             source={{
-              uri: product.images[0] ?? "https://via.placeholder.com/300",
+              uri: product.images?.[0] ?? "https://via.placeholder.com/300",
             }}
             className="h-full w-full"
             resizeMode="cover"
           />
           <TouchableOpacity
-            onPress={(e) => e.stopPropagation()}
+            onPress={(e) => {
+              e.stopPropagation();
+              toggleWishlist(product);
+            }}
             className="absolute top-2 right-2 z-10 bg-white rounded-full p-2 shadow-sm"
           >
             <Ionicons
