@@ -19,8 +19,8 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const toggleWishlist = async (product: Product) => {
-    const exists = wishlist.find((item) => item._id === product._id);
     setWishlist((prev) => {
+      const exists = wishlist.some((item) => item._id === product._id);
       if (exists) {
         return prev.filter((item) => item._id !== product._id);
       }
